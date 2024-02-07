@@ -1,0 +1,36 @@
+<main>
+  <h1>Currency Converter</h1>
+  <input
+    id="amt"
+    type="number"
+    min="0"
+    aria-label="Amount"
+    [ngModel]="amount()"
+    (ngModelChange)="amount.set($event)"
+  />
+  <div class="pair">
+    <select aria-label="From" [ngModel]="from()" (ngModelChange)="from.set($event)">
+      @for (code of codes; track code) {
+        <option [value]="code">{{ code }}</option>
+      }
+    </select>
+    <button type="button" (click)="swap()" aria-label="Swap currencies">⇄</button>
+    <select aria-label="To" [ngModel]="to()" (ngModelChange)="to.set($event)">
+      @for (code of codes; track code) {
+        <option [value]="code">{{ code }}</option>
+      }
+    </select>
+  </div>
+  <p class="out" id="out">{{ result() | currency: to() }}</p>
+  <p class="rate">
+    1 {{ from() }} = {{ unitRate() | number: '1.2-4' }} {{ to() }}. Fixed sample rates from {{ date }}.
+  </p>
+  <table>
+    @for (row of table(); track row.code) {
+      <tr>
+        <th scope="row">{{ row.code }}</th>
+        <td>{{ row.value | number: '1.2-2' }}</td>
+      </tr>
+    }
+  </table>
+</main>
